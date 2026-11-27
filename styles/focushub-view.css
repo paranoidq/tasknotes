@@ -667,14 +667,18 @@
 	width: 100%;
 	padding: 0;
 	border: 0;
+	border-radius: var(--tn-radius-none);
 	background: transparent;
+	box-shadow: none;
 	color: var(--tn-text-normal);
+	font-family: inherit;
 	font-size: var(--fh-control-text-size);
 	font-weight: var(--tn-font-weight-medium);
 	line-height: 1.4;
 	text-align: left;
 	overflow-wrap: anywhere;
 	cursor: pointer;
+	appearance: none;
 }
 
 .tasknotes-plugin.focushub-view .fh-task-title:hover {

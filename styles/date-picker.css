@@ -88,6 +88,23 @@
     box-shadow: none;
 }
 
+.tasknotes-plugin .date-time-picker-modal__time-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--size-4-2);
+}
+
+.tasknotes-plugin .date-time-picker-modal__time-controls .date-time-picker-modal__time-input {
+    width: 100%;
+}
+
+.tasknotes-plugin .date-time-picker-modal__time-separator {
+    color: var(--text-muted);
+    font-weight: 500;
+    text-align: center;
+}
+
 .tasknotes-plugin .date-time-picker-modal__date-input {
     color-scheme: light dark;
 }

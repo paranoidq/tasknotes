@@ -734,14 +734,24 @@ export class FocusHubView extends ItemView {
 	): void {
 		const value = field === "due" ? task.due : task.scheduled;
 		const row = parent.createDiv({ cls: "fh-date-row" });
-		row.createDiv({ cls: "fh-date-label", text: label });
 
 		const edit = row.createEl("button", {
 			cls: `fh-date-value${value ? "" : " is-empty"}`,
-			attr: { type: "button", title: `设置${label}日期` },
+			attr: {
+				type: "button",
+				title: value ? `修改${label}日期` : `设置${label}日期`,
+				"aria-label": value ? `修改${label}日期` : `设置${label}日期`,
+			},
 		});
-		setIcon(edit.createSpan({ cls: "fh-chip-icon" }), "calendar");
-		edit.createSpan({ text: value ? this.formatDateValue(value) : "点击选择" });
+		edit.createSpan({ cls: "fh-date-label", text: label });
+		setIcon(
+			edit.createSpan({ cls: "fh-chip-icon" }),
+			field === "due" ? "calendar" : "calendar-clock"
+		);
+		edit.createSpan({
+			cls: "fh-date-text",
+			text: value ? this.formatDateValue(value) : "点击选择",
+		});
 		edit.addEventListener("click", () => this.openDatePicker(task, field));
 
 		if (value) {

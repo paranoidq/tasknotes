@@ -1041,33 +1041,44 @@
 
 .tasknotes-plugin.focushub-view .fh-date-row {
 	display: grid;
-	grid-template-columns: 40px 1fr 24px;
+	grid-template-columns: minmax(0, 1fr) 24px;
 	align-items: center;
 	gap: var(--tn-space-1);
 	min-height: 34px;
 }
 
 .tasknotes-plugin.focushub-view .fh-date-label {
+	flex: 0 0 40px;
 	color: var(--tn-text-muted);
 	font-size: var(--tn-ui-type-sm);
+	text-align: left;
 }
 
 .tasknotes-plugin.focushub-view .fh-date-value {
 	display: flex;
 	align-items: center;
 	gap: 6px;
+	width: 100%;
 	min-width: 0;
 	height: 32px;
 	padding: 0 8px;
-	border: 1px solid transparent;
+	border: 1px solid var(--tn-border-color);
 	border-radius: var(--tn-radius-md);
-	background: transparent;
+	background: var(--tn-bg-primary);
 	color: var(--tn-text-normal);
 	font-size: var(--tn-ui-type-sm);
 	text-align: left;
 	cursor: pointer;
 	transition: background var(--tn-motion-fast) var(--tn-ease),
 		border-color var(--tn-motion-fast) var(--tn-ease);
+}
+
+.tasknotes-plugin.focushub-view .fh-date-text {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
 }
 
 .tasknotes-plugin.focushub-view .fh-date-value:hover {

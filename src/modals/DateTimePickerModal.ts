@@ -95,7 +95,8 @@ export class DateTimePickerModal extends Modal {
 	private naturalLanguageError: HTMLElement | null = null;
 	private dateInput: HTMLInputElement | null = null;
 	private timeInput: HTMLInputElement | null = null;
-	private timeSelectEl: HTMLSelectElement | null = null;
+	private timeHourSelectEl: HTMLSelectElement | null = null;
+	private timeMinuteSelectEl: HTMLSelectElement | null = null;
 	private selectButtonEl: HTMLButtonElement | null = null;
 	private detachDateInputBehavior: (() => void) | null = null;
 	private monthCalendarEl: HTMLElement | null = null;
@@ -162,7 +163,8 @@ export class DateTimePickerModal extends Modal {
 	onClose(): void {
 		this.detachDateInputBehavior?.();
 		this.detachDateInputBehavior = null;
-		this.timeSelectEl = null;
+		this.timeHourSelectEl = null;
+		this.timeMinuteSelectEl = null;
 		this.timeInput = null;
 		this.contentEl.empty();
 	}
@@ -335,32 +337,66 @@ export class DateTimePickerModal extends Modal {
 		});
 
 		if (this.options.timeSelection === "select") {
-			this.timeSelectEl = field.createEl("select", {
-				cls: "date-time-picker-modal__time-input date-time-picker-modal__time-select",
-				attr: {
-					id: "tasknotes-date-time-picker-time",
-					"aria-label": this.translate(
-						msg({ message: "Time (optional)", context: "contextMenus.date.modal.timeLabel" })
-					),
-				},
+			const controls = field.createDiv({
+				cls: "date-time-picker-modal__time-controls",
 			});
 			const currentTime = this.options.currentTime?.slice(0, 5) ?? "";
-			this.timeSelectEl.createEl("option", { text: "无时间", attr: { value: "" } });
-			const times: string[] = [];
-			for (let minutes = 0; minutes < 24 * 60; minutes += 30) {
-				times.push(`${pad(Math.floor(minutes / 60))}:${pad(minutes % 60)}`);
-			}
-			if (currentTime && !times.includes(currentTime)) {
-				times.push(currentTime);
-				times.sort();
-			}
-			for (const value of times) {
-				this.timeSelectEl.createEl("option", {
-					text: value,
+			const [currentHour, currentMinute] = currentTime.split(":");
+
+			this.timeHourSelectEl = controls.createEl("select", {
+				cls: "date-time-picker-modal__time-input date-time-picker-modal__time-hour",
+				attr: {
+					id: "tasknotes-date-time-picker-time",
+					"aria-label": "小时",
+				},
+			});
+			this.timeHourSelectEl.createEl("option", {
+				text: "无",
+				attr: { value: "" },
+			});
+			for (let hour = 0; hour < 24; hour += 1) {
+				const value = pad(hour);
+				this.timeHourSelectEl.createEl("option", {
+					text: `${value} 时`,
 					attr: { value },
 				});
 			}
-			this.timeSelectEl.value = currentTime || "";
+
+			controls.createSpan({
+				cls: "date-time-picker-modal__time-separator",
+				text: ":",
+			});
+
+			this.timeMinuteSelectEl = controls.createEl("select", {
+				cls: "date-time-picker-modal__time-input date-time-picker-modal__time-minute",
+				attr: {
+					"aria-label": "分钟",
+				},
+			});
+			const minuteValues: string[] = [];
+			for (let minute = 0; minute < 60; minute += 5) {
+				minuteValues.push(pad(minute));
+			}
+			if (currentMinute && !minuteValues.includes(currentMinute)) {
+				minuteValues.push(currentMinute);
+				minuteValues.sort();
+			}
+			for (const value of minuteValues) {
+				this.timeMinuteSelectEl.createEl("option", {
+					text: `${value} 分`,
+					attr: { value },
+				});
+			}
+
+			this.timeHourSelectEl.value = currentHour ?? "";
+			this.timeMinuteSelectEl.value = currentMinute ?? "00";
+			this.timeMinuteSelectEl.disabled = !this.timeHourSelectEl.value;
+			this.timeHourSelectEl.addEventListener("change", () => {
+				if (!this.timeHourSelectEl) return;
+				if (!this.timeMinuteSelectEl) return;
+				this.timeMinuteSelectEl.disabled = !this.timeHourSelectEl.value;
+				if (!this.timeHourSelectEl.value) this.timeMinuteSelectEl.value = "00";
+			});
 			return;
 		}
 
@@ -484,9 +520,9 @@ export class DateTimePickerModal extends Modal {
 
 	private confirmSelectedDate(): void {
 		if (!this.selectedDate) return;
-		const time = this.timeSelectEl
-			? this.timeSelectEl.value || null
-			: this.timeInput?.value || null;
+		const hour = this.timeHourSelectEl?.value ?? "";
+		const minute = this.timeMinuteSelectEl?.value ?? "00";
+		const time = hour ? `${hour}:${minute}` : this.timeInput?.value || null;
 		this.options.onSelect(this.selectedDate, this.shouldShowTime() ? time : null);
 		this.close();
 	}

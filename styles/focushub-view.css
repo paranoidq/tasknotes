@@ -3,6 +3,12 @@
    separation, one accent, and generous but consistent spacing. */
 
 .tasknotes-plugin.focushub-view {
+	--fh-title-size: calc(var(--tn-type-base) * 1.1);
+	--fh-section-title-size: max(16px, calc(var(--tn-type-base) * 0.9));
+	--fh-control-text-size: max(14px, calc(var(--tn-type-base) * 0.8));
+	--fh-drawer-title-size: max(17px, calc(var(--tn-type-base) * 0.9));
+	--fh-date-size: calc(var(--tn-ui-type-xs) + 0.5px);
+
 	box-sizing: border-box;
 	display: flex;
 	width: 100%;
@@ -63,7 +69,7 @@
 .tasknotes-plugin.focushub-view .fh-title {
 	margin: 0;
 	color: var(--tn-text-normal);
-	font-size: calc(var(--tn-type-base) * 1.1);
+	font-size: var(--fh-title-size);
 	font-weight: var(--tn-font-weight-semibold);
 	letter-spacing: -0.015em;
 	line-height: 1.2;
@@ -73,7 +79,7 @@
 	display: inline-flex;
 	align-items: center;
 	color: var(--tn-text-muted);
-	font-size: calc(var(--tn-ui-type-xs) + 0.5px);
+	font-size: var(--fh-date-size);
 	line-height: 1.2;
 	white-space: nowrap;
 }
@@ -315,7 +321,7 @@
 	background: transparent;
 	box-shadow: none;
 	color: var(--tn-text-normal);
-	font-size: max(14px, calc(var(--tn-type-base) * 0.8));
+	font-size: var(--fh-control-text-size);
 	line-height: 1.4;
 }
 
@@ -335,7 +341,7 @@
 	gap: 2px;
 	height: 30px;
 	padding: 2px;
-	border-radius: calc(var(--tn-radius-md) + 2px);
+	border-radius: var(--tn-radius-lg);
 	background: var(--tn-bg-secondary);
 }
 
@@ -424,7 +430,7 @@
 .tasknotes-plugin.focushub-view .fh-section-title {
 	margin: 0;
 	color: var(--tn-text-normal);
-	font-size: max(16px, calc(var(--tn-type-base) * 0.9));
+	font-size: var(--fh-section-title-size);
 	font-weight: var(--tn-font-weight-semibold);
 	letter-spacing: -0.01em;
 	line-height: 1.2;
@@ -663,7 +669,7 @@
 	border: 0;
 	background: transparent;
 	color: var(--tn-text-normal);
-	font-size: max(14px, calc(var(--tn-type-base) * 0.8));
+	font-size: var(--fh-control-text-size);
 	font-weight: var(--tn-font-weight-medium);
 	line-height: 1.4;
 	text-align: left;
@@ -949,7 +955,7 @@
 	background: transparent;
 	color: var(--tn-text-normal);
 	font-family: inherit;
-	font-size: max(17px, calc(var(--tn-type-base) * 0.9));
+	font-size: var(--fh-drawer-title-size);
 	font-weight: var(--tn-font-weight-semibold);
 	letter-spacing: -0.01em;
 	line-height: 1.35;
@@ -1217,6 +1223,7 @@
 	}
 
 	.tasknotes-plugin.focushub-view .fh-body {
+		/* stylelint-disable-next-line tasknotes/obsidian-browser-support -- Narrow-pane grid layout only; the fallback column layout remains usable in older Obsidian. */
 		display: contents;
 	}
 

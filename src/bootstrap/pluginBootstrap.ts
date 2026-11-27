@@ -228,6 +228,10 @@ export function registerRibbonIcons(plugin: TaskNotesPlugin): void {
 		await plugin.activatePomodoroView();
 	});
 
+	plugin.addRibbonIcon("layout-dashboard", "打开 FocusHub", () => {
+		void plugin.activateFocusHubView();
+	});
+
 	if (firstInstall) {
 		plugin.app.workspace.onLayoutReady(() => {
 			// Obsidian owns ribbon visibility and persists it in workspace configuration.

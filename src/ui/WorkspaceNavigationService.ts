@@ -4,6 +4,7 @@ import { Platform, TFile, WorkspaceLeaf, normalizePath, parseYaml } from "obsidi
 import type TaskNotesPlugin from "../main";
 import {
 	AGENDA_VIEW_TYPE,
+	FOCUSHUB_VIEW_TYPE,
 	POMODORO_VIEW_TYPE,
 } from "../types";
 import { RELEASE_NOTES_VIEW_TYPE } from "../views/ReleaseNotesView";
@@ -59,6 +60,10 @@ export class WorkspaceNavigationService {
 
 	async activateAgendaView(): Promise<WorkspaceLeaf> {
 		return this.activateView(AGENDA_VIEW_TYPE);
+	}
+
+	async activateFocusHubView(): Promise<WorkspaceLeaf> {
+		return this.activateView(FOCUSHUB_VIEW_TYPE);
 	}
 
 	async activatePomodoroView(): Promise<WorkspaceLeaf> {

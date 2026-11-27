@@ -35,6 +35,7 @@ const CSS_FILES = [
     'styles/task-card-layout.css',   // Card layout shared by Kanban cards and Task List rows
     'styles/agenda-view.css',        // AgendaView component with proper BEM scoping
     'styles/pomodoro-view.css',      // PomodoroView component with proper BEM scoping
+    'styles/focushub-view.css',      // FocusHub native Today workspace
     'styles/release-notes-view.css', // Release notes view typography
     'styles/settings-view.css',      // SettingsView component with proper BEM scoping
     'styles/field-manager.css',      // Modal field manager settings

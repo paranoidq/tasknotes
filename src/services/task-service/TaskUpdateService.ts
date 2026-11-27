@@ -15,6 +15,7 @@ import {
 	normalizeTaskUpdateDetails,
 	normalizeTaskUpdateInput,
 	type TaskUpdateFieldMapper,
+	type TaskUpdateInput,
 } from "./taskUpdatePlanning";
 import { createTaskNotesLogger } from "../../utils/tasknotesLogger";
 import { processVaultFile, processVaultFrontMatter } from "../VaultMutationService";
@@ -104,10 +105,7 @@ export class TaskUpdateService {
 		this.deps.autoArchiveService = autoArchiveService;
 	}
 
-	async updateTask(
-		originalTask: TaskInfo,
-		updates: Partial<TaskInfo> & { details?: string }
-	): Promise<TaskInfo> {
+	async updateTask(originalTask: TaskInfo, updates: TaskUpdateInput): Promise<TaskInfo> {
 		const { runtime } = this.deps;
 
 		try {

@@ -944,6 +944,10 @@ export default class TaskNotesPlugin extends Plugin {
 		return this.workspaceNavigationService.activateAgendaView();
 	}
 
+	async activateFocusHubView() {
+		return this.workspaceNavigationService.activateFocusHubView();
+	}
+
 	async activatePomodoroView() {
 		return this.workspaceNavigationService.activatePomodoroView();
 	}

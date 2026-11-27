@@ -53,6 +53,7 @@ import type { InterpolationValues, MessageDescriptor } from "../i18n";
 import { TaskCreationService } from "./task-service/TaskCreationService";
 import { publishUserNotice } from "../core/userNotices";
 import { TaskUpdateService } from "./task-service/TaskUpdateService";
+import type { TaskUpdateInput } from "./task-service/taskUpdatePlanning";
 import { applyTaskCreationDefaults as applyTaskCreationDefaultsToData } from "./task-service/taskCreationDefaults";
 import {
 	sanitizeTaskTitleForFilename,
@@ -1930,10 +1931,7 @@ export class TaskService {
 	 * Update a task with multiple property changes following the deterministic data flow pattern
 	 * This is the centralized method for bulk task updates used by the TaskEditModal
 	 */
-	async updateTask(
-		originalTask: TaskInfo,
-		updates: Partial<TaskInfo> & { details?: string }
-	): Promise<TaskInfo> {
+	async updateTask(originalTask: TaskInfo, updates: TaskUpdateInput): Promise<TaskInfo> {
 		const updatedTask = await this.taskUpdateService.updateTask(originalTask, updates);
 		await this.seedInitialOccurrence(updatedTask, originalTask);
 		return updatedTask;

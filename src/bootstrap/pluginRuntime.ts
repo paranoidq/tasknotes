@@ -6,6 +6,8 @@ import { registerCliHandlers } from "../cli/registerCliHandlers";
 import { TranslatedCommandRegistry } from "../commands/TranslatedCommandRegistry";
 import { WorkspaceNavigationService } from "../ui/WorkspaceNavigationService";
 import { TaskActionCoordinator } from "../ui/TaskActionCoordinator";
+import { FocusHubView } from "../views/FocusHubView";
+import { FOCUSHUB_VIEW_TYPE } from "../types";
 import { SettingsLifecycleService } from "../services/SettingsLifecycleService";
 import { unregisterBasesViews } from "../bases/registration";
 import {
@@ -23,6 +25,9 @@ export async function initializePluginRuntime(plugin: TaskNotesPlugin): Promise<
 	await initializeCoreServices(plugin);
 
 	plugin.workspaceNavigationService = new WorkspaceNavigationService(plugin);
+	// Register before workspace layout restoration so a saved FocusHub tab can
+	// load immediately instead of falling back to another tab.
+	plugin.registerView(FOCUSHUB_VIEW_TYPE, (leaf) => new FocusHubView(leaf, plugin));
 	plugin.taskActionCoordinator = new TaskActionCoordinator(plugin);
 	plugin.settingsLifecycleService = new SettingsLifecycleService(plugin);
 	plugin.commandRegistry = new TranslatedCommandRegistry(plugin);
@@ -30,6 +35,13 @@ export async function initializePluginRuntime(plugin: TaskNotesPlugin): Promise<
 
 	registerRibbonIcons(plugin);
 	plugin.commandRegistry.register();
+	plugin.addCommand({
+		id: "open-focushub",
+		name: "打开 FocusHub",
+		callback: () => {
+			void plugin.activateFocusHubView();
+		},
+	});
 	registerCliHandlers(plugin);
 	// Obsidian stores the tab's definitions when it is added, and the Google
 	// Calendar page reads the calendar services, so they must exist first.

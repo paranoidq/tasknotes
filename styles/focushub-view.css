@@ -1,0 +1,1321 @@
+/* FocusHub: a native, action-oriented Today workspace.
+   Visual language follows the host app chrome: calm surfaces, hairline
+   separation, one accent, and generous but consistent spacing. */
+
+.tasknotes-plugin.focushub-view {
+	box-sizing: border-box;
+	display: flex;
+	width: 100%;
+	height: 100%;
+	min-width: 0;
+	min-height: 0;
+	padding: 0;
+	overflow: hidden;
+	container-type: inline-size;
+	background: var(--tn-bg-primary);
+	color: var(--tn-text-normal);
+}
+
+.tasknotes-plugin.focushub-view .fh-shell {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	width: 100%;
+	min-width: 0;
+	min-height: 0;
+}
+
+/* Header ---------------------------------------------------------------- */
+
+.tasknotes-plugin.focushub-view .fh-header {
+	flex: 0 0 auto;
+	border-bottom: 1px solid var(--tn-hairline);
+	background: var(--tn-bg-primary);
+}
+
+.tasknotes-plugin.focushub-view .fh-header-inner {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--tn-space-4);
+	width: 100%;
+	max-width: 848px;
+	margin: 0 auto;
+	padding: var(--tn-space-4) var(--tn-space-6) var(--tn-space-3);
+}
+
+.tasknotes-plugin.focushub-view .fh-heading {
+	display: flex;
+	flex: 0 1 auto;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+.tasknotes-plugin.focushub-view .fh-title-row {
+	display: flex;
+	align-items: baseline;
+	flex-wrap: wrap;
+	gap: 10px;
+	min-width: 0;
+}
+
+.tasknotes-plugin.focushub-view .fh-title {
+	margin: 0;
+	color: var(--tn-text-normal);
+	font-size: calc(var(--tn-type-base) * 1.1);
+	font-weight: var(--tn-font-weight-semibold);
+	letter-spacing: -0.015em;
+	line-height: 1.2;
+}
+
+.tasknotes-plugin.focushub-view .fh-date {
+	display: inline-flex;
+	align-items: center;
+	color: var(--tn-text-muted);
+	font-size: calc(var(--tn-ui-type-xs) + 0.5px);
+	line-height: 1.2;
+	white-space: nowrap;
+}
+
+.tasknotes-plugin.focushub-view .fh-summary {
+	color: var(--tn-text-muted);
+	font-size: var(--tn-ui-type-xs);
+	line-height: 1.4;
+}
+
+.tasknotes-plugin.focushub-view .fh-header-actions {
+	display: flex;
+	flex: 0 0 auto;
+	align-items: center;
+	justify-content: flex-end;
+	gap: var(--tn-space-2);
+	min-width: 0;
+}
+
+/* Controls -------------------------------------------------------------- */
+
+.tasknotes-plugin.focushub-view .fh-button,
+.tasknotes-plugin.focushub-view .fh-icon-button,
+.tasknotes-plugin.focushub-view .fh-text-button,
+.tasknotes-plugin.focushub-view .fh-check,
+.tasknotes-plugin.focushub-view .fh-drag-handle {
+	-webkit-app-region: no-drag;
+	font-family: inherit;
+}
+
+.tasknotes-plugin.focushub-view .fh-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	height: 32px;
+	padding: 0 12px;
+	border: 1px solid transparent;
+	border-radius: var(--tn-radius-md);
+	background: transparent;
+	color: var(--tn-text-normal);
+	font-size: var(--tn-ui-type-sm);
+	font-weight: var(--tn-font-weight-medium);
+	line-height: 1;
+	cursor: pointer;
+	white-space: nowrap;
+	transition: background var(--tn-motion-fast) var(--tn-ease),
+		border-color var(--tn-motion-fast) var(--tn-ease),
+		color var(--tn-motion-fast) var(--tn-ease);
+}
+
+.tasknotes-plugin.focushub-view .fh-button:hover {
+	background: var(--tn-hover);
+}
+
+.tasknotes-plugin.focushub-view .fh-button--primary {
+	border-color: transparent;
+	background: var(--tn-interactive-accent);
+	color: var(--text-on-accent);
+}
+
+.tasknotes-plugin.focushub-view .fh-button--primary:hover {
+	background: var(--tn-interactive-accent-hover);
+}
+
+.tasknotes-plugin.focushub-view .fh-button--secondary {
+	border-color: var(--tn-border-color);
+	background: var(--tn-bg-primary);
+	color: var(--tn-text-normal);
+}
+
+.tasknotes-plugin.focushub-view .fh-button--secondary:hover {
+	border-color: var(--tn-border-color-hover);
+	background: var(--tn-bg-secondary);
+}
+
+.tasknotes-plugin.focushub-view .fh-button--ghost {
+	border-color: transparent;
+	background: transparent;
+	color: var(--tn-text-muted);
+}
+
+.tasknotes-plugin.focushub-view .fh-button--ghost:hover {
+	background: var(--tn-hover);
+	color: var(--tn-text-normal);
+}
+
+.tasknotes-plugin.focushub-view .fh-button--danger {
+	color: var(--tn-danger-text);
+}
+
+.tasknotes-plugin.focushub-view .fh-button--danger:hover {
+	background: color-mix(in srgb, var(--tn-danger) 9%, transparent);
+	color: var(--tn-danger-text);
+}
+
+.tasknotes-plugin.focushub-view .fh-button-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 15px;
+	height: 15px;
+	flex: 0 0 auto;
+}
+
+.tasknotes-plugin.focushub-view .fh-button-icon svg,
+.tasknotes-plugin.focushub-view .fh-chip-icon svg {
+	width: 13px;
+	height: 13px;
+	stroke-width: 2;
+}
+
+.tasknotes-plugin.focushub-view .fh-icon-button {
+	display: inline-grid;
+	place-items: center;
+	width: 30px;
+	height: 30px;
+	padding: 0;
+	border: 0;
+	border-radius: var(--tn-radius-md);
+	background: transparent;
+	color: var(--tn-text-faint);
+	cursor: pointer;
+	transition: background var(--tn-motion-fast) var(--tn-ease),
+		color var(--tn-motion-fast) var(--tn-ease);
+}
+
+.tasknotes-plugin.focushub-view .fh-icon-button:hover {
+	background: var(--tn-hover);
+	color: var(--tn-text-normal);
+}
+
+.tasknotes-plugin.focushub-view .fh-icon-button svg {
+	width: 16px;
+	height: 16px;
+}
+
+.tasknotes-plugin.focushub-view .fh-text-button {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	height: 26px;
+	padding: 0 8px;
+	border: 0;
+	border-radius: var(--tn-radius-sm);
+	background: transparent;
+	color: var(--tn-text-accent);
+	font-size: var(--tn-ui-type-xs);
+	font-weight: var(--tn-font-weight-medium);
+	cursor: pointer;
+	transition: background var(--tn-motion-fast) var(--tn-ease);
+}
+
+.tasknotes-plugin.focushub-view .fh-text-button:hover {
+	background: var(--tn-hover);
+}
+
+.tasknotes-plugin.focushub-view .fh-text-button:disabled {
+	cursor: default;
+	opacity: var(--tn-disabled-opacity);
+}
+
+.tasknotes-plugin.focushub-view .fh-text-button svg {
+	width: 13px;
+	height: 13px;
+}
+
+/* Layout ---------------------------------------------------------------- */
+
+.tasknotes-plugin.focushub-view .fh-body {
+	position: relative;
+	display: flex;
+	flex: 1;
+	min-width: 0;
+	min-height: 0;
+}
+
+.tasknotes-plugin.focushub-view .fh-main {
+	flex: 1;
+	min-width: 0;
+	min-height: 0;
+	overflow: auto;
+	scrollbar-gutter: stable;
+}
+
+.tasknotes-plugin.focushub-view .fh-main-inner {
+	width: 100%;
+	max-width: 848px;
+	margin: 0 auto;
+	padding: var(--tn-space-5) var(--tn-space-6) var(--tn-space-8);
+}
+
+/* Quick add ------------------------------------------------------------- */
+
+.tasknotes-plugin.focushub-view .fh-quickadd {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	width: 100%;
+	min-width: 0;
+	min-height: 48px;
+	margin: 0 0 var(--tn-space-5);
+	padding: 5px 6px 5px 12px;
+	border: 1px solid var(--tn-border-color);
+	border-radius: var(--tn-radius-xl);
+	background: var(--tn-bg-primary);
+	box-shadow: 0 1px 2px rgb(0 0 0 / 3%);
+	transition: border-color var(--tn-motion-fast) var(--tn-ease),
+		box-shadow var(--tn-motion-fast) var(--tn-ease);
+}
+
+.tasknotes-plugin.focushub-view .fh-quickadd:focus-within {
+	border-color: var(--tn-border-color-focus);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--tn-interactive-accent) 12%, transparent);
+}
+
+.tasknotes-plugin.focushub-view .fh-quickadd-lead {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex: 0 0 auto;
+	width: 18px;
+	height: 18px;
+	color: var(--tn-text-faint);
+}
+
+.tasknotes-plugin.focushub-view .fh-quickadd-lead svg {
+	width: 16px;
+	height: 16px;
+	stroke-width: 2.2;
+}
+
+.tasknotes-plugin.focushub-view .fh-quickadd-input {
+	flex: 1;
+	min-width: 0;
+	height: 36px;
+	padding: 0 4px;
+	border: 0;
+	background: transparent;
+	box-shadow: none;
+	color: var(--tn-text-normal);
+	font-size: max(14px, calc(var(--tn-type-base) * 0.8));
+	line-height: 1.4;
+}
+
+.tasknotes-plugin.focushub-view .fh-quickadd-input::placeholder {
+	color: var(--tn-text-faint);
+}
+
+.tasknotes-plugin.focushub-view .fh-quickadd-input:focus {
+	border: 0;
+	box-shadow: none;
+}
+
+.tasknotes-plugin.focushub-view .fh-quickadd-dest {
+	display: inline-flex;
+	flex: 0 0 auto;
+	align-items: center;
+	gap: 2px;
+	height: 30px;
+	padding: 2px;
+	border-radius: calc(var(--tn-radius-md) + 2px);
+	background: var(--tn-bg-secondary);
+}
+
+.tasknotes-plugin.focushub-view .fh-quickadd-dest-option {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	height: 26px;
+	padding: 0 9px;
+	border: 0;
+	border-radius: var(--tn-radius-md);
+	background: transparent;
+	color: var(--tn-text-muted);
+	font-size: var(--tn-ui-type-xs);
+	font-weight: var(--tn-font-weight-medium);
+	cursor: pointer;
+	white-space: nowrap;
+	transition: background var(--tn-motion-fast) var(--tn-ease),
+		color var(--tn-motion-fast) var(--tn-ease),
+		box-shadow var(--tn-motion-fast) var(--tn-ease);
+}
+
+.tasknotes-plugin.focushub-view .fh-quickadd-dest-option:hover {
+	color: var(--tn-text-normal);
+}
+
+.tasknotes-plugin.focushub-view .fh-quickadd-dest-option.is-active {
+	background: var(--tn-bg-primary);
+	color: var(--tn-text-normal);
+	box-shadow: 0 1px 2px rgb(0 0 0 / 8%);
+	font-weight: var(--tn-font-weight-semibold);
+}
+
+.tasknotes-plugin.focushub-view .fh-quickadd-submit {
+	display: grid;
+	flex: 0 0 auto;
+	place-items: center;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	border: 0;
+	border-radius: var(--tn-radius-md);
+	background: var(--tn-interactive-accent);
+	color: var(--text-on-accent);
+	cursor: pointer;
+	transition: background var(--tn-motion-fast) var(--tn-ease),
+		transform var(--tn-motion-fast) var(--tn-ease);
+}
+
+.tasknotes-plugin.focushub-view .fh-quickadd-submit:hover {
+	background: var(--tn-interactive-accent-hover);
+}
+
+.tasknotes-plugin.focushub-view .fh-quickadd-submit:active {
+	transform: translateY(1px);
+}
+
+.tasknotes-plugin.focushub-view .fh-quickadd-submit:disabled {
+	cursor: default;
+	opacity: var(--tn-disabled-opacity);
+}
+
+.tasknotes-plugin.focushub-view .fh-quickadd-submit svg {
+	width: 16px;
+	height: 16px;
+}
+
+/* Section head ---------------------------------------------------------- */
+
+.tasknotes-plugin.focushub-view .fh-section-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--tn-space-3);
+	min-height: 30px;
+	margin-bottom: var(--tn-space-3);
+}
+
+.tasknotes-plugin.focushub-view .fh-section-title-wrap {
+	display: flex;
+	align-items: baseline;
+	gap: 8px;
+	min-width: 0;
+}
+
+.tasknotes-plugin.focushub-view .fh-section-title {
+	margin: 0;
+	color: var(--tn-text-normal);
+	font-size: max(16px, calc(var(--tn-type-base) * 0.9));
+	font-weight: var(--tn-font-weight-semibold);
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+}
+
+.tasknotes-plugin.focushub-view .fh-today-rule {
+	color: var(--tn-text-faint);
+	font-size: var(--tn-ui-type-xs);
+	line-height: 1.4;
+	text-align: right;
+	white-space: nowrap;
+}
+
+.tasknotes-plugin.focushub-view .fh-section-count {
+	display: inline-flex;
+	align-items: center;
+	min-width: 0;
+	height: auto;
+	padding: 0;
+	border-radius: var(--tn-radius-none);
+	background: transparent;
+	color: var(--tn-text-faint);
+	font-size: var(--tn-ui-type-sm);
+	font-weight: var(--tn-font-weight-normal);
+}
+
+/* Task groups ----------------------------------------------------------- */
+
+.tasknotes-plugin.focushub-view .fh-group {
+	margin-bottom: var(--tn-space-4);
+	overflow: hidden;
+	border: 1px solid var(--tn-hairline);
+	border-radius: var(--tn-radius-xl);
+	background: var(--tn-bg-primary);
+}
+
+.tasknotes-plugin.focushub-view .fh-group:last-of-type {
+	margin-bottom: 0;
+}
+
+.tasknotes-plugin.focushub-view .fh-group-head {
+	display: flex;
+	align-items: center;
+	gap: var(--tn-space-2);
+	min-height: 36px;
+	padding: 0 12px;
+	border-bottom: 1px solid var(--tn-hairline);
+	background: color-mix(in srgb, var(--tn-bg-secondary) 62%, transparent);
+}
+
+.tasknotes-plugin.focushub-view .fh-group-title {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-width: 0;
+}
+
+.tasknotes-plugin.focushub-view .fh-group-mark {
+	width: 6px;
+	height: 6px;
+	flex: 0 0 auto;
+	border-radius: var(--tn-radius-full);
+	background: var(--tn-interactive-accent);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--tn-interactive-accent) 14%, transparent);
+	opacity: 0.9;
+}
+
+.tasknotes-plugin.focushub-view .fh-group[data-group-key="overdue"] .fh-group-mark {
+	background: var(--tn-danger);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--tn-danger) 14%, transparent);
+}
+
+.tasknotes-plugin.focushub-view .fh-group[data-group-key="due-today"] .fh-group-mark {
+	background: var(--tn-warning);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--tn-warning) 16%, transparent);
+}
+
+.tasknotes-plugin.focushub-view .fh-group[data-group-key="started-past"] .fh-group-mark {
+	background: var(--tn-text-faint);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--tn-text-faint) 14%, transparent);
+}
+
+.tasknotes-plugin.focushub-view .fh-group-label {
+	overflow: hidden;
+	color: var(--tn-text-normal);
+	font-size: var(--tn-ui-type-xs);
+	font-weight: var(--tn-font-weight-semibold);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tasknotes-plugin.focushub-view .fh-group-count {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 20px;
+	height: 18px;
+	margin-left: auto;
+	padding: 0 6px;
+	border: 1px solid var(--tn-hairline);
+	border-radius: var(--tn-radius-full);
+	background: var(--tn-bg-primary);
+	color: var(--tn-text-faint);
+	font-size: var(--tn-ui-type-xs);
+	font-variant-numeric: tabular-nums;
+	line-height: 1;
+}
+
+.tasknotes-plugin.focushub-view .fh-task-list {
+	display: flex;
+	flex-direction: column;
+}
+
+/* Task row -------------------------------------------------------------- */
+
+.tasknotes-plugin.focushub-view .fh-task-row {
+	position: relative;
+	display: grid;
+	grid-template-columns: 14px 18px minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 10px;
+	min-height: 48px;
+	padding: 8px 12px 8px 6px;
+	border: 0;
+	border-radius: var(--tn-radius-none);
+	transition: background var(--tn-motion-fast) var(--tn-ease),
+		box-shadow var(--tn-motion-fast) var(--tn-ease);
+}
+
+.tasknotes-plugin.focushub-view .fh-task-row + .fh-task-row {
+	border-top: 1px solid color-mix(in srgb, var(--tn-hairline) 70%, transparent);
+}
+
+.tasknotes-plugin.focushub-view .fh-task-row:hover,
+.tasknotes-plugin.focushub-view .fh-task-row:focus-within {
+	background: color-mix(in srgb, var(--tn-bg-secondary) 55%, transparent);
+}
+
+.tasknotes-plugin.focushub-view .fh-task-row.is-selected {
+	background: color-mix(in srgb, var(--tn-interactive-accent) 6%, transparent);
+	box-shadow: inset 3px 0 0 var(--tn-interactive-accent);
+}
+
+.tasknotes-plugin.focushub-view .fh-task-row.is-dragging {
+	opacity: 0.4;
+}
+
+.tasknotes-plugin.focushub-view .fh-task-row.is-drop-invalid {
+	background: color-mix(in srgb, var(--tn-danger) 6%, transparent);
+}
+
+.tasknotes-plugin.focushub-view .fh-task-row.is-drop-before::before,
+.tasknotes-plugin.focushub-view .fh-task-row.is-drop-after::after {
+	position: absolute;
+	right: 10px;
+	left: 10px;
+	height: 2px;
+	border-radius: var(--tn-radius-xs);
+	background: var(--tn-interactive-accent);
+	content: "";
+}
+
+.tasknotes-plugin.focushub-view .fh-task-row.is-drop-before::before {
+	top: -1px;
+}
+
+.tasknotes-plugin.focushub-view .fh-task-row.is-drop-after::after {
+	bottom: -1px;
+}
+
+.tasknotes-plugin.focushub-view .fh-drag-handle {
+	display: grid;
+	place-items: center;
+	width: 14px;
+	height: 24px;
+	color: var(--tn-text-faint);
+	cursor: grab;
+	opacity: 0;
+	transition: opacity var(--tn-motion-fast) var(--tn-ease);
+}
+
+.tasknotes-plugin.focushub-view .fh-task-row:hover .fh-drag-handle,
+.tasknotes-plugin.focushub-view .fh-task-row:focus-within .fh-drag-handle {
+	opacity: 1;
+}
+
+.tasknotes-plugin.focushub-view .fh-drag-handle:active {
+	cursor: grabbing;
+}
+
+.tasknotes-plugin.focushub-view .fh-drag-handle svg {
+	width: 13px;
+	height: 13px;
+}
+
+.tasknotes-plugin.focushub-view .fh-check {
+	display: grid;
+	place-items: center;
+	width: 18px;
+	height: 18px;
+	padding: 0;
+	border: 1.5px solid var(--tn-border-color-hover);
+	border-radius: var(--tn-radius-full);
+	background: transparent;
+	color: transparent;
+	cursor: pointer;
+	transition: border-color var(--tn-motion-fast) var(--tn-ease),
+		background var(--tn-motion-fast) var(--tn-ease),
+		color var(--tn-motion-fast) var(--tn-ease);
+}
+
+.tasknotes-plugin.focushub-view .fh-check:hover {
+	border-color: var(--tn-interactive-success);
+	background: color-mix(in srgb, var(--tn-interactive-success) 10%, transparent);
+	color: var(--tn-interactive-success);
+}
+
+.tasknotes-plugin.focushub-view .fh-check svg {
+	width: 12px;
+	height: 12px;
+	stroke-width: 2.6;
+}
+
+.tasknotes-plugin.focushub-view .fh-task-main {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+	cursor: pointer;
+}
+
+.tasknotes-plugin.focushub-view .fh-task-title {
+	display: block;
+	width: 100%;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: var(--tn-text-normal);
+	font-size: max(14px, calc(var(--tn-type-base) * 0.8));
+	font-weight: var(--tn-font-weight-medium);
+	line-height: 1.4;
+	text-align: left;
+	overflow-wrap: anywhere;
+	cursor: pointer;
+}
+
+.tasknotes-plugin.focushub-view .fh-task-title:hover {
+	color: var(--tn-text-accent);
+}
+
+.tasknotes-plugin.focushub-view .fh-task-meta {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px;
+	min-height: 0;
+}
+
+.tasknotes-plugin.focushub-view .fh-task-meta:empty {
+	display: none;
+}
+
+/* Chips read as quiet metadata, not buttons ---------------------------- */
+
+.tasknotes-plugin.focushub-view .fh-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	height: 20px;
+	padding: 0 5px;
+	border: 0;
+	border-radius: var(--tn-radius-sm);
+	background: transparent;
+	color: var(--tn-text-muted);
+	font-size: var(--tn-ui-type-xs);
+	font-weight: var(--tn-font-weight-normal);
+	line-height: 1;
+	white-space: nowrap;
+}
+
+.tasknotes-plugin.focushub-view .fh-chip-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 12px;
+	height: 12px;
+	color: currentcolor;
+	opacity: 0.85;
+}
+
+.tasknotes-plugin.focushub-view .fh-due {
+	cursor: pointer;
+	transition: background var(--tn-motion-fast) var(--tn-ease),
+		color var(--tn-motion-fast) var(--tn-ease);
+}
+
+.tasknotes-plugin.focushub-view .fh-due:hover {
+	background: var(--tn-bg-secondary);
+	color: var(--tn-text-normal);
+}
+
+.tasknotes-plugin.focushub-view .fh-due.is-overdue {
+	background: color-mix(in srgb, var(--tn-danger) 8%, transparent);
+	color: var(--tn-danger-text);
+	font-weight: var(--tn-font-weight-medium);
+}
+
+.tasknotes-plugin.focushub-view .fh-due.is-today {
+	background: color-mix(in srgb, var(--tn-warning) 10%, transparent);
+	color: var(--tn-warning-text);
+	font-weight: var(--tn-font-weight-medium);
+}
+
+.tasknotes-plugin.focushub-view .fh-due.is-soon,
+.tasknotes-plugin.focushub-view .fh-due.is-future {
+	color: var(--tn-text-muted);
+}
+
+.tasknotes-plugin.focushub-view .fh-priority {
+	--fh-priority-color: var(--tn-text-muted);
+
+	cursor: pointer;
+	color: var(--fh-priority-color);
+	font-weight: var(--tn-font-weight-medium);
+}
+
+.tasknotes-plugin.focushub-view .fh-priority::before {
+	width: 5px;
+	height: 5px;
+	border-radius: var(--tn-radius-full);
+	background: currentcolor;
+	content: "";
+}
+
+.tasknotes-plugin.focushub-view .fh-priority:hover {
+	background: color-mix(in srgb, var(--fh-priority-color) 9%, transparent);
+}
+
+.tasknotes-plugin.focushub-view .fh-status {
+	--fh-status-color: var(--tn-text-muted);
+
+	cursor: pointer;
+	color: var(--fh-status-color);
+}
+
+.tasknotes-plugin.focushub-view .fh-status:hover {
+	background: color-mix(in srgb, var(--fh-status-color) 9%, transparent);
+}
+
+.tasknotes-plugin.focushub-view .fh-status-dot {
+	display: inline-block;
+	width: 5px;
+	height: 5px;
+	border-radius: var(--tn-radius-full);
+	background: currentcolor;
+}
+
+.tasknotes-plugin.focushub-view .fh-task-actions {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	opacity: 0;
+	transition: opacity var(--tn-motion-fast) var(--tn-ease);
+}
+
+.tasknotes-plugin.focushub-view .fh-task-row:hover .fh-task-actions,
+.tasknotes-plugin.focushub-view .fh-task-row:focus-within .fh-task-actions {
+	opacity: 1;
+}
+
+.tasknotes-plugin.focushub-view .fh-reschedule {
+	width: 26px;
+	height: 26px;
+}
+
+.tasknotes-plugin.focushub-view .fh-reschedule:hover {
+	background: color-mix(in srgb, var(--tn-interactive-accent) 9%, transparent);
+	color: var(--tn-text-accent);
+}
+
+/* Empty and hint -------------------------------------------------------- */
+
+.tasknotes-plugin.focushub-view .fh-empty {
+	max-width: 520px;
+	margin: clamp(var(--tn-space-8), 8vh, 88px) auto 0;
+	padding: var(--tn-space-8) var(--tn-space-6);
+	border: 1px solid var(--tn-hairline);
+	border-radius: var(--tn-radius-xl);
+	background: color-mix(in srgb, var(--tn-bg-secondary) 45%, transparent);
+	text-align: center;
+}
+
+.tasknotes-plugin.focushub-view .fh-empty-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 42px;
+	height: 42px;
+	margin-bottom: var(--tn-space-3);
+	border-radius: var(--tn-radius-full);
+	background: color-mix(in srgb, var(--tn-interactive-accent) 9%, transparent);
+	color: var(--tn-text-accent);
+}
+
+.tasknotes-plugin.focushub-view .fh-empty-icon svg {
+	width: 20px;
+	height: 20px;
+}
+
+.tasknotes-plugin.focushub-view .fh-empty-title {
+	margin: 0 0 var(--tn-space-1);
+	color: var(--tn-text-normal);
+	font-size: var(--tn-type-lg);
+	font-weight: var(--tn-font-weight-semibold);
+}
+
+.tasknotes-plugin.focushub-view .fh-empty-text {
+	max-width: 100%;
+	margin: 0 auto;
+	color: var(--tn-text-muted);
+	font-size: var(--tn-ui-type-sm);
+	line-height: 1.6;
+	text-wrap: balance;
+}
+
+.tasknotes-plugin.focushub-view .fh-empty-actions {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-wrap: wrap;
+	gap: var(--tn-space-2);
+	margin-top: var(--tn-space-5);
+}
+
+.tasknotes-plugin.focushub-view .fh-hint {
+	margin-top: var(--tn-space-4);
+	color: var(--tn-text-faint);
+	font-size: var(--tn-ui-type-xs);
+	line-height: 1.5;
+	text-align: center;
+}
+
+/* Date metadata --------------------------------------------------------- */
+
+.tasknotes-plugin.focushub-view .fh-scheduled,
+.tasknotes-plugin.focushub-view .fh-row-project {
+	max-width: 260px;
+	color: var(--tn-text-muted);
+	cursor: pointer;
+	transition: background var(--tn-motion-fast) var(--tn-ease),
+		color var(--tn-motion-fast) var(--tn-ease);
+}
+
+.tasknotes-plugin.focushub-view .fh-scheduled:hover,
+.tasknotes-plugin.focushub-view .fh-row-project:hover {
+	background: var(--tn-bg-secondary);
+	color: var(--tn-text-normal);
+}
+
+.tasknotes-plugin.focushub-view .fh-scheduled > span:last-child,
+.tasknotes-plugin.focushub-view .fh-row-project > span:last-child {
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+/* Detail drawer --------------------------------------------------------- */
+
+.tasknotes-plugin.focushub-view .fh-drawer-backdrop {
+	display: none;
+}
+
+.tasknotes-plugin.focushub-view .fh-drawer {
+	display: flex;
+	flex: 0 0 360px;
+	flex-direction: column;
+	width: 360px;
+	min-width: 320px;
+	min-height: 0;
+	padding: var(--tn-space-4) var(--tn-space-5) var(--tn-space-6);
+	overflow-y: auto;
+	border-left: 1px solid var(--tn-hairline);
+	background: var(--tn-bg-primary);
+	animation: fh-drawer-in var(--tn-motion-base) var(--tn-ease);
+}
+
+@keyframes fh-drawer-in {
+	from {
+		opacity: 0;
+		transform: translateX(10px);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateX(0);
+	}
+}
+
+.tasknotes-plugin.focushub-view .fh-drawer-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--tn-space-2);
+	margin-bottom: var(--tn-space-1);
+}
+
+.tasknotes-plugin.focushub-view .fh-drawer-eyebrow {
+	color: var(--tn-text-faint);
+	font-size: var(--tn-ui-type-xs);
+	font-weight: var(--tn-font-weight-semibold);
+	letter-spacing: var(--tn-letter-spacing-label);
+}
+
+.tasknotes-plugin.focushub-view .fh-drawer-title {
+	display: block;
+	width: calc(100% + 16px);
+	min-height: 32px;
+	margin: 0 0 var(--tn-space-4) -8px;
+	padding: 4px 8px;
+	overflow: hidden;
+	border: 1px solid transparent;
+	border-radius: var(--tn-radius-md);
+	background: transparent;
+	color: var(--tn-text-normal);
+	font-family: inherit;
+	font-size: max(17px, calc(var(--tn-type-base) * 0.9));
+	font-weight: var(--tn-font-weight-semibold);
+	letter-spacing: -0.01em;
+	line-height: 1.35;
+	field-sizing: content;
+	resize: none;
+	transition: background var(--tn-motion-fast) var(--tn-ease),
+		border-color var(--tn-motion-fast) var(--tn-ease);
+}
+
+.tasknotes-plugin.focushub-view .fh-drawer-title:hover {
+	background: var(--tn-bg-secondary);
+}
+
+.tasknotes-plugin.focushub-view .fh-drawer-title:focus {
+	border-color: var(--tn-border-color-focus);
+	background: var(--tn-bg-primary);
+	box-shadow: 0 0 0 2px color-mix(in srgb, var(--tn-interactive-accent) 10%, transparent);
+}
+
+.tasknotes-plugin.focushub-view .fh-drawer-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: var(--tn-space-3);
+	margin-bottom: var(--tn-space-4);
+}
+
+.tasknotes-plugin.focushub-view .fh-field {
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+	min-width: 0;
+}
+
+.tasknotes-plugin.focushub-view .fh-field-label {
+	color: var(--tn-text-faint);
+	font-size: var(--tn-ui-type-xs);
+	font-weight: var(--tn-font-weight-semibold);
+}
+
+.tasknotes-plugin.focushub-view .fh-select {
+	width: 100%;
+	min-width: 0;
+	height: 34px;
+	padding: 0 10px;
+	border: 1px solid transparent;
+	border-radius: var(--tn-radius-md);
+	background: var(--tn-bg-secondary);
+	color: var(--tn-text-normal);
+	font-family: inherit;
+	font-size: var(--tn-ui-type-sm);
+	cursor: pointer;
+	transition: border-color var(--tn-motion-fast) var(--tn-ease),
+		background var(--tn-motion-fast) var(--tn-ease);
+}
+
+.tasknotes-plugin.focushub-view .fh-select:hover {
+	border-color: var(--tn-border-color);
+}
+
+.tasknotes-plugin.focushub-view .fh-select:focus {
+	border-color: var(--tn-border-color-focus);
+	background: var(--tn-bg-primary);
+	box-shadow: 0 0 0 2px color-mix(in srgb, var(--tn-interactive-accent) 10%, transparent);
+}
+
+.tasknotes-plugin.focushub-view .fh-drawer-section {
+	padding: var(--tn-space-3) 0;
+	border-top: 1px solid var(--tn-hairline);
+}
+
+.tasknotes-plugin.focushub-view .fh-drawer-label {
+	margin-bottom: 6px;
+	color: var(--tn-text-faint);
+	font-size: var(--tn-ui-type-xs);
+	font-weight: var(--tn-font-weight-semibold);
+}
+
+.tasknotes-plugin.focushub-view .fh-date-row {
+	display: grid;
+	grid-template-columns: 40px 1fr 24px;
+	align-items: center;
+	gap: var(--tn-space-1);
+	min-height: 34px;
+}
+
+.tasknotes-plugin.focushub-view .fh-date-label {
+	color: var(--tn-text-muted);
+	font-size: var(--tn-ui-type-sm);
+}
+
+.tasknotes-plugin.focushub-view .fh-date-value {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	min-width: 0;
+	height: 32px;
+	padding: 0 8px;
+	border: 1px solid transparent;
+	border-radius: var(--tn-radius-md);
+	background: transparent;
+	color: var(--tn-text-normal);
+	font-size: var(--tn-ui-type-sm);
+	text-align: left;
+	cursor: pointer;
+	transition: background var(--tn-motion-fast) var(--tn-ease),
+		border-color var(--tn-motion-fast) var(--tn-ease);
+}
+
+.tasknotes-plugin.focushub-view .fh-date-value:hover {
+	border-color: var(--tn-hairline);
+	background: var(--tn-bg-secondary);
+}
+
+.tasknotes-plugin.focushub-view .fh-date-value:focus {
+	border-color: var(--tn-border-color-focus);
+	box-shadow: none;
+}
+
+.tasknotes-plugin.focushub-view .fh-date-value.is-empty {
+	color: var(--tn-text-faint);
+}
+
+.tasknotes-plugin.focushub-view .fh-drawer-date-hint {
+	margin-top: 4px;
+	color: var(--tn-text-faint);
+	font-size: var(--tn-ui-type-xs);
+	line-height: 1.5;
+}
+
+.tasknotes-plugin.focushub-view .fh-date-clear {
+	width: 24px;
+	height: 24px;
+	opacity: 0;
+}
+
+.tasknotes-plugin.focushub-view .fh-date-row:hover .fh-date-clear,
+.tasknotes-plugin.focushub-view .fh-date-row:focus-within .fh-date-clear {
+	opacity: 1;
+}
+
+.tasknotes-plugin.focushub-view .fh-project-chips {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 6px;
+	min-height: 24px;
+	margin-bottom: var(--tn-space-1);
+}
+
+.tasknotes-plugin.focushub-view .fh-project-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	max-width: 100%;
+	min-width: 0;
+	height: 26px;
+	padding: 0 4px 0 8px;
+	border: 1px solid var(--tn-hairline);
+	border-radius: var(--tn-radius-full);
+	background: var(--tn-bg-secondary);
+	color: var(--tn-text-normal);
+	font-size: var(--tn-ui-type-xs);
+}
+
+.tasknotes-plugin.focushub-view .fh-project-chip-label {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tasknotes-plugin.focushub-view .fh-project-chip-remove {
+	display: inline-grid;
+	place-items: center;
+	width: 18px;
+	height: 18px;
+	padding: 0;
+	border: 0;
+	border-radius: var(--tn-radius-full);
+	background: transparent;
+	color: var(--tn-text-faint);
+	cursor: pointer;
+}
+
+.tasknotes-plugin.focushub-view .fh-project-chip-remove:hover {
+	background: color-mix(in srgb, var(--tn-danger) 10%, transparent);
+	color: var(--tn-danger-text);
+}
+
+.tasknotes-plugin.focushub-view .fh-project-chip-remove svg {
+	width: 11px;
+	height: 11px;
+}
+
+.tasknotes-plugin.focushub-view .fh-project-empty {
+	color: var(--tn-text-faint);
+	font-size: var(--tn-ui-type-sm);
+}
+
+.tasknotes-plugin.focushub-view .fh-project-add {
+	height: 28px;
+	margin-top: 2px;
+	padding: 0;
+	color: var(--tn-text-accent);
+}
+
+.tasknotes-plugin.focushub-view .fh-drawer-actions {
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+	margin-top: var(--tn-space-4);
+	padding-top: var(--tn-space-3);
+	border-top: 1px solid var(--tn-hairline);
+}
+
+.tasknotes-plugin.focushub-view .fh-drawer-actions .fh-button {
+	justify-content: flex-start;
+	width: 100%;
+	height: 34px;
+	border-color: transparent;
+	background: transparent;
+	color: var(--tn-text-muted);
+}
+
+.tasknotes-plugin.focushub-view .fh-drawer-actions .fh-button:hover {
+	border-color: transparent;
+	background: var(--tn-bg-secondary);
+	color: var(--tn-text-normal);
+}
+
+.tasknotes-plugin.focushub-view .fh-drawer-foot {
+	margin-top: var(--tn-space-4);
+	padding-top: var(--tn-space-3);
+	border-top: 1px solid var(--tn-hairline);
+}
+
+.tasknotes-plugin.focushub-view .fh-drawer-path {
+	color: var(--tn-text-faint);
+	font-size: var(--tn-ui-type-xs);
+	line-height: 1.5;
+	overflow-wrap: anywhere;
+	user-select: text;
+}
+
+/* Focus ---------------------------------------------------------------- */
+
+.tasknotes-plugin.focushub-view button:focus-visible,
+.tasknotes-plugin.focushub-view input:focus-visible,
+.tasknotes-plugin.focushub-view select:focus-visible {
+	outline: 2px solid var(--tn-border-color-focus);
+	outline-offset: 1px;
+}
+
+/* Place the drawer beside the task column, so the header and the list always
+   share the same left edge. */
+@container (min-width: 1001px) {
+	.tasknotes-plugin.focushub-view .fh-shell {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		grid-template-rows: auto minmax(0, 1fr);
+	}
+
+	.tasknotes-plugin.focushub-view .fh-header {
+		grid-column: 1;
+		grid-row: 1;
+	}
+
+	.tasknotes-plugin.focushub-view .fh-body {
+		display: contents;
+	}
+
+	.tasknotes-plugin.focushub-view .fh-main {
+		grid-column: 1;
+		grid-row: 2;
+	}
+
+	.tasknotes-plugin.focushub-view .fh-drawer {
+		grid-column: 2;
+		grid-row: 1 / -1;
+	}
+}
+
+/* Responsive ----------------------------------------------------------- */
+
+@container (max-width: 1000px) {
+	.tasknotes-plugin.focushub-view .fh-main-inner {
+		padding: var(--tn-space-4) var(--tn-space-5) var(--tn-space-8);
+	}
+
+	.tasknotes-plugin.focushub-view .fh-drawer {
+		position: absolute;
+		top: 0;
+		right: 0;
+		bottom: 0;
+		z-index: 20;
+		width: min(380px, 92%);
+		min-width: 0;
+		box-shadow: var(--tn-shadow-overlay);
+	}
+
+	.tasknotes-plugin.focushub-view .fh-drawer-backdrop {
+		position: absolute;
+		inset: 0;
+		z-index: 19;
+		display: block;
+		background: var(--background-modifier-cover);
+	}
+}
+
+@container (max-width: 560px) {
+	.tasknotes-plugin.focushub-view .fh-header-inner {
+		align-items: flex-start;
+		flex-direction: column;
+		gap: var(--tn-space-2);
+	}
+
+	.tasknotes-plugin.focushub-view .fh-header-actions {
+		justify-content: flex-start;
+		flex-wrap: wrap;
+		width: 100%;
+	}
+
+	.tasknotes-plugin.focushub-view .fh-today-rule {
+		display: none;
+	}
+
+	.tasknotes-plugin.focushub-view .fh-drawer-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.tasknotes-plugin.focushub-view .fh-task-row {
+		grid-template-columns: 14px 18px minmax(0, 1fr);
+		row-gap: 2px;
+	}
+
+	.tasknotes-plugin.focushub-view .fh-task-actions {
+		grid-column: 3;
+		justify-content: flex-end;
+		opacity: 1;
+	}
+
+	.tasknotes-plugin.focushub-view .fh-drag-handle {
+		opacity: 0.55;
+	}
+}
+
+@media (hover: none) {
+	.tasknotes-plugin.focushub-view .fh-drag-handle,
+	.tasknotes-plugin.focushub-view .fh-task-actions,
+	.tasknotes-plugin.focushub-view .fh-date-clear {
+		opacity: 1;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.tasknotes-plugin.focushub-view .fh-drawer {
+		animation: none;
+	}
+
+	.tasknotes-plugin.focushub-view .fh-quickadd,
+	.tasknotes-plugin.focushub-view .fh-quickadd-submit,
+	.tasknotes-plugin.focushub-view .fh-button,
+	.tasknotes-plugin.focushub-view .fh-icon-button,
+	.tasknotes-plugin.focushub-view .fh-task-row,
+	.tasknotes-plugin.focushub-view .fh-check,
+	.tasknotes-plugin.focushub-view .fh-drag-handle,
+	.tasknotes-plugin.focushub-view .fh-task-actions {
+		transition: none;
+	}
+}

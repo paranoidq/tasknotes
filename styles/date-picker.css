@@ -107,6 +107,7 @@
 
 .tasknotes-plugin .date-time-picker-modal__date-input {
     color-scheme: light dark;
+    cursor: pointer;
 }
 
 .tasknotes-plugin .date-time-picker-modal__date-input::-webkit-calendar-picker-indicator {

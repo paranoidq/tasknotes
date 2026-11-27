@@ -885,6 +885,7 @@ export class FocusHubView extends ItemView {
 			dateRole: field,
 			plugin: this.plugin,
 			hideNaturalLanguageInput: true,
+			hideDateInput: true,
 			quickActionsSelectImmediately: false,
 			timeSelection: "select",
 			onSelect: (date, time) => {

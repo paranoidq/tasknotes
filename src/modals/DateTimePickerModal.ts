@@ -23,6 +23,8 @@ export interface DateTimePickerOptions {
 	quickActionsSelectImmediately?: boolean;
 	/** Render an explicit time dropdown instead of the native time field. */
 	timeSelection?: "native" | "select";
+	/** Hide the native date field; the visible calendar is the only date control. */
+	hideDateInput?: boolean;
 	onSelect: (date: string | null, time: string | null) => void;
 }
 
@@ -137,7 +139,9 @@ export class DateTimePickerModal extends Modal {
 		if (!this.options.hideNaturalLanguageInput) {
 			this.renderNaturalLanguageInput(body);
 		}
-		this.renderDateInput(body);
+		if (!this.options.hideDateInput) {
+			this.renderDateInput(body);
+		}
 		this.monthCalendarEl = body.createDiv();
 		this.renderCalendar();
 		if (this.shouldShowTime()) {
@@ -154,8 +158,12 @@ export class DateTimePickerModal extends Modal {
 			// from Quick Actions). Fall back to the date input otherwise.
 			if (this.canUseNaturalLanguageInput() && this.naturalLanguageInput) {
 				this.naturalLanguageInput.focus();
+			} else if (this.dateInput) {
+				this.dateInput.focus();
 			} else {
-				this.dateInput?.focus();
+				this.monthCalendarEl
+					?.querySelector<HTMLButtonElement>('[aria-pressed="true"]')
+					?.focus();
 			}
 		}, 100);
 	}
@@ -289,7 +297,15 @@ export class DateTimePickerModal extends Modal {
 				"aria-label": this.translate(
 					msg({ message: "Date", context: "components.dateContextMenu.dateLabel" })
 				),
+				title: "点击选择日期",
 			},
+		});
+		this.dateInput.addEventListener("click", () => {
+			try {
+				this.dateInput?.showPicker?.();
+			} catch {
+				this.dateInput?.focus();
+			}
 		});
 		const updateDateFromInput = () => {
 			this.updateSelectedDate(this.dateInput?.value || null);

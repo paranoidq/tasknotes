@@ -1118,11 +1118,11 @@ export class FocusHubView extends ItemView {
 		const dueDay = task.due ? getDatePart(task.due) : "";
 		const startDay = task.scheduled ? getDatePart(task.scheduled) : "";
 
-		if (dueDay === today) {
-			return { key: "due-today", label: "今天截止", rank: 0 };
-		}
 		if (dueDay && dueDay < today) {
-			return { key: "overdue", label: "已逾期", rank: 1 };
+			return { key: "overdue", label: "已逾期", rank: 0 };
+		}
+		if (dueDay === today) {
+			return { key: "due-today", label: "今天截止", rank: 1 };
 		}
 		if (startDay === today) {
 			return { key: "in-progress", label: "今天安排或进行中", rank: 2 };

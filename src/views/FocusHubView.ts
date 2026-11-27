@@ -334,6 +334,7 @@ export class FocusHubView extends ItemView {
 			}
 		});
 
+		form.createSpan({ cls: "fh-quickadd-dest-label", text: "存入" });
 		const destination = form.createDiv({
 			cls: "fh-quickadd-dest",
 			attr: { role: "group", "aria-label": "新任务去向" },
@@ -513,30 +514,34 @@ export class FocusHubView extends ItemView {
 		});
 
 		const meta = main.createDiv({ cls: "fh-task-meta" });
-		if (task.due) {
-			const due = this.describeDue(task.due);
-			const chip = meta.createEl("button", {
-				cls: `fh-chip fh-due ${due.className}`,
-				attr: { type: "button", title: "修改截止时间" },
-			});
-			setIcon(chip.createSpan({ cls: "fh-chip-icon" }), "calendar");
-			chip.createSpan({ text: due.label });
-			chip.addEventListener("click", () => this.openDatePicker(task, "due"));
-		}
+		const due = task.due ? this.describeDue(task.due) : null;
+		const dueChip = meta.createEl("button", {
+			cls: `fh-chip fh-due${due ? ` ${due.className}` : " is-empty"}`,
+			attr: {
+				type: "button",
+				title: due ? "修改截止时间" : "设置截止时间",
+			},
+		});
+		setIcon(dueChip.createSpan({ cls: "fh-chip-icon" }), "calendar");
+		dueChip.createSpan({ text: due ? due.label : "设置截止" });
+		dueChip.addEventListener("click", () => this.openDatePicker(task, "due"));
 
-		if (
-			task.scheduled &&
-			getDatePart(task.scheduled) !== this.today &&
-			(!task.due || getDatePart(task.scheduled) !== getDatePart(task.due))
-		) {
-			const chip = meta.createEl("button", {
-				cls: "fh-chip fh-scheduled",
-				attr: { type: "button", title: "修改计划开始日期" },
-			});
-			setIcon(chip.createSpan({ cls: "fh-chip-icon" }), "calendar-clock");
-			chip.createSpan({ text: this.describeScheduled(task.scheduled) });
-			chip.addEventListener("click", () => this.openDatePicker(task, "scheduled"));
-		}
+		const scheduledChip = meta.createEl("button", {
+			cls: `fh-chip fh-scheduled${task.scheduled ? "" : " is-empty"}`,
+			attr: {
+				type: "button",
+				title: task.scheduled ? "修改计划开始日期" : "设置计划开始日期",
+			},
+		});
+		setIcon(scheduledChip.createSpan({ cls: "fh-chip-icon" }), "calendar-clock");
+		scheduledChip.createSpan({
+			text: task.scheduled
+				? `计划 ${this.describeScheduled(task.scheduled)}`
+				: "设置计划",
+		});
+		scheduledChip.addEventListener("click", () =>
+			this.openDatePicker(task, "scheduled")
+		);
 
 		const priority = this.plugin.priorityManager.getPriorityConfig(task.priority);
 		if (priority && priority.value !== "none" && priority.weight >= 3) {
@@ -575,21 +580,6 @@ export class FocusHubView extends ItemView {
 			});
 			chip.addEventListener("click", () => this.openDrawer(task));
 		}
-
-		const actions = row.createDiv({ cls: "fh-task-actions" });
-		const reschedule = actions.createEl("button", {
-			cls: "fh-icon-button fh-reschedule",
-			attr: {
-				type: "button",
-				"aria-label": `调整日期：${task.title}`,
-				title: "调整日期",
-			},
-		});
-		setIcon(reschedule, "calendar");
-		reschedule.addEventListener("click", (event) => {
-			event.stopPropagation();
-			this.openRescheduleMenu(event, task);
-		});
 
 		row.addEventListener("click", (event) => {
 			const target = event.target as HTMLElement | null;
@@ -1006,49 +996,6 @@ export class FocusHubView extends ItemView {
 		menu.showAtMouseEvent(event);
 	}
 
-	private openRescheduleMenu(event: MouseEvent, task: TaskInfo): void {
-		const menu = new Menu();
-		menu.addItem((item) =>
-			item
-				.setTitle("修改计划日…")
-				.setIcon("calendar-clock")
-				.onClick(() => this.openDatePicker(task, "scheduled"))
-		);
-		menu.addItem((item) =>
-			item
-				.setTitle("修改截止日…")
-				.setIcon("calendar")
-				.onClick(() => this.openDatePicker(task, "due"))
-		);
-		if (task.scheduled || task.due) {
-			menu.addSeparator();
-			if (task.scheduled) {
-				menu.addItem((item) =>
-					item
-						.setTitle("清除计划日")
-						.setIcon("x")
-						.onClick(() => void this.clearDate(task, "scheduled"))
-				);
-			}
-			if (task.due) {
-				menu.addItem((item) =>
-					item
-						.setTitle("清除截止日")
-						.setIcon("x")
-						.onClick(() => void this.clearDate(task, "due"))
-				);
-			}
-		}
-		menu.addSeparator();
-		menu.addItem((item) =>
-			item
-				.setTitle("打开任务笔记")
-				.setIcon("external-link")
-				.onClick(() => void this.openTaskNote(task))
-		);
-		menu.showAtMouseEvent(event);
-	}
-
 	private async submitQuickAdd(): Promise<void> {
 		if (this.quickAddBusy) return;
 		// Read the live field value: autofill and accessibility clients can set
@@ -1211,12 +1158,12 @@ export class FocusHubView extends ItemView {
 	private describeScheduled(scheduled: string): string {
 		const date = getDatePart(scheduled);
 		const diff = this.dayDiff(date);
-		if (diff === 0) return "今天开始";
-		if (diff === 1) return "明天开始";
+		if (diff === 0) return "今天";
+		if (diff === 1) return "明天";
 		try {
-			return `${monthDayLabel(parseDateToLocal(date))} 开始`;
+			return monthDayLabel(parseDateToLocal(date));
 		} catch {
-			return "计划开始";
+			return "未设置";
 		}
 	}
 

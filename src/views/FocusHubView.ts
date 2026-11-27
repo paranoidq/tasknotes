@@ -1,5 +1,8 @@
+import { msg } from "@lingui/core/macro";
 import { ItemView, Menu, TFile, WorkspaceLeaf, setIcon } from "obsidian";
 import type TaskNotesPlugin from "../main";
+import { uiData } from "../i18n/dataText";
+import { uiText } from "../i18n/runtime";
 import {
 	EVENT_DATA_CHANGED,
 	EVENT_DATE_CHANGED,
@@ -17,14 +20,20 @@ import {
 } from "../utils/dateUtils";
 import { getProjectDisplayName } from "../utils/linkUtils";
 import { isTaskInstanceCompleted } from "../utils/taskInstanceStatus";
+import { showConfirmationModal } from "../modals/ConfirmationModal";
 import { DateTimePickerModal } from "../modals/DateTimePickerModal";
 import { TaskEditModal } from "../modals/TaskEditModal";
 import { ProjectSelectModal } from "../modals/ProjectSelectModal";
 import { addTaskToProject } from "../services/taskRelationshipActions";
 import { showToast } from "../ui/kit/toast";
+import { deleteNotesWithUndo } from "../ui/noteDeletion";
 import { createTaskNotesLogger } from "../utils/tasknotesLogger";
 
 const focushubLogger = createTaskNotesLogger({ tag: "Views/FocusHubView" });
+const deleteTaskMessage = msg({
+	message: "Delete task",
+	context: "modals.taskEdit.deleteConfirmation.title",
+});
 
 /**
  * Today is a date view: membership comes from scheduled/due dates, not a
@@ -102,6 +111,7 @@ export class FocusHubView extends ItemView {
 	private tasks: TaskInfo[] = [];
 	private meta = new Map<string, FocusMeta>();
 	private selectedTaskId: string | null = null;
+	private readonly deletingTaskPaths = new Set<string>();
 	private quickAddDraft = "";
 	private quickAddInputEl: HTMLInputElement | null = null;
 	private quickAddToToday = true;
@@ -271,7 +281,10 @@ export class FocusHubView extends ItemView {
 
 		const heading = inner.createDiv({ cls: "fh-heading" });
 		const titleRow = heading.createDiv({ cls: "fh-title-row" });
-		titleRow.createEl("h1", { cls: "fh-title", text: "FocusHub" });
+		titleRow.createEl("h1", {
+			cls: "fh-title",
+			text: uiData(this.getDisplayText(), "FocusHub is the name of the task dashboard"),
+		});
 		titleRow.createSpan({ cls: "fh-date", text: this.formatHeaderDate() });
 
 		const tasks = this.todayTasks();
@@ -341,7 +354,14 @@ export class FocusHubView extends ItemView {
 		});
 		const destinations: Array<{ value: boolean; label: string; title: string }> = [
 			{ value: true, label: "今天", title: "新任务计划日设为今天" },
-			{ value: false, label: "收件箱", title: "不加日期，收进 Inbox" },
+			{
+				value: false,
+				label: "收件箱",
+				title: uiText(msg({
+					message: "Add to the inbox without a date",
+					context: "views.focusHub.inboxDestination",
+				})),
+			},
 		];
 		const destinationButtons = destinations.map((option) => {
 			const button = destination.createEl("button", {
@@ -576,10 +596,22 @@ export class FocusHubView extends ItemView {
 			});
 			setIcon(chip.createSpan({ cls: "fh-chip-icon" }), "folder");
 			chip.createSpan({
-				text: getProjectDisplayName(project, this.app, task.path) || project,
+				text: this.projectLabel(project, task.path),
 			});
 			chip.addEventListener("click", () => this.openDrawer(task));
 		}
+
+		const deleteLabel = uiText(deleteTaskMessage);
+		const remove = row.createEl("button", {
+			cls: "fh-icon-button fh-row-delete",
+			attr: {
+				type: "button",
+				"aria-label": `${deleteLabel}: ${task.title}`,
+				title: deleteLabel,
+			},
+		});
+		setIcon(remove, "trash-2");
+		remove.addEventListener("click", () => void this.deleteTask(task));
 
 		row.addEventListener("click", (event) => {
 			const target = event.target as HTMLElement | null;
@@ -677,6 +709,14 @@ export class FocusHubView extends ItemView {
 		setIcon(edit.createSpan({ cls: "fh-button-icon" }), "pencil");
 		edit.createSpan({ text: "编辑全部字段" });
 		edit.addEventListener("click", () => this.openEditModal(task));
+
+		const remove = actions.createEl("button", {
+			cls: "fh-button fh-button--danger",
+			attr: { type: "button" },
+		});
+		setIcon(remove.createSpan({ cls: "fh-button-icon" }), "trash-2");
+		remove.createSpan({ text: uiText(deleteTaskMessage) });
+		remove.addEventListener("click", () => void this.deleteTask(task));
 
 		const foot = drawer.createDiv({ cls: "fh-drawer-foot" });
 		foot.createDiv({ cls: "fh-drawer-path", text: task.path });
@@ -777,7 +817,7 @@ export class FocusHubView extends ItemView {
 			setIcon(chip.createSpan({ cls: "fh-chip-icon" }), "folder");
 			chip.createSpan({
 				cls: "fh-project-chip-label",
-				text: getProjectDisplayName(project, this.app, task.path) || project,
+				text: this.projectLabel(project, task.path),
 			});
 			const remove = chip.createEl("button", {
 				cls: "fh-project-chip-remove",
@@ -804,6 +844,13 @@ export class FocusHubView extends ItemView {
 		setIcon(add.createSpan({ cls: "fh-button-icon" }), "plus");
 		add.createSpan({ text: "添加项目或父任务" });
 		add.addEventListener("click", () => this.openProjectPicker(task));
+	}
+
+	private projectLabel(project: string, taskPath: string): string {
+		return uiData(
+			getProjectDisplayName(project, this.app, taskPath) || project,
+			"Project title, alias or link from the task and project notes"
+		);
 	}
 
 	private openDrawer(task: TaskInfo): void {
@@ -985,6 +1032,47 @@ export class FocusHubView extends ItemView {
 		}
 	}
 
+	private async deleteTask(task: TaskInfo): Promise<void> {
+		const path = task.path;
+		if (this.deletingTaskPaths.has(path)) return;
+		const file = this.app.vault.getAbstractFileByPath(path);
+		if (!(file instanceof TFile)) {
+			this.showMissingTask();
+			return;
+		}
+
+		this.deletingTaskPaths.add(path);
+		try {
+			const confirmed = await showConfirmationModal(this.app, {
+				title: uiText(deleteTaskMessage),
+				message: uiText(
+					msg({ message: "Delete the task “{title}”?", context: "views.focusHub.confirmDelete" }),
+					{ title: uiData(task.title, "Title read from the selected TaskNotes file") }
+				),
+				confirmText: uiText(msg({ message: "Delete", context: "contextMenus.task.delete" })),
+				isDestructive: true,
+			});
+			if (!confirmed || this.isClosed) return;
+			if (this.app.vault.getAbstractFileByPath(path) !== file) {
+				this.showMissingTask();
+				return;
+			}
+			const currentTask = this.plugin.cacheManager.getCachedTaskInfoSync(path) ?? task;
+			if (await deleteNotesWithUndo(this.plugin, [{ file, task: currentTask }])) {
+				await this.refresh();
+			}
+		} finally {
+			this.deletingTaskPaths.delete(path);
+		}
+	}
+
+	private showMissingTask(): void {
+		showToast({
+			intent: "error",
+			message: uiText(msg({ message: "Task not found", context: "modals.actionPalette.taskNotFound" })),
+		});
+	}
+
 	private openMoreMenu(event: MouseEvent): void {
 		const menu = new Menu();
 		menu.addItem((item) =>
@@ -1035,7 +1123,10 @@ export class FocusHubView extends ItemView {
 				showToast({ message: "已安排在今天" });
 			} else {
 				showToast({
-					message: "已收进 Inbox",
+					message: uiText(msg({
+						message: "Added to the inbox",
+						context: "views.focusHub.addedToInbox",
+					})),
 					action: {
 						label: "安排到今天",
 						run: async () => {
@@ -1230,7 +1321,7 @@ export class FocusHubView extends ItemView {
 			const parsed = parseDateToLocal(date);
 			return `${monthDayLabel(parsed)} · ${weekdayLabel(parsed)}`;
 		} catch {
-			return date;
+			return uiData(date, "Original task note date shown when it cannot be formatted");
 		}
 	}
 

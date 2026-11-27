@@ -1406,6 +1406,11 @@ msgctxt "contextMenus.task.organization.addToProject"
 msgid "Add to project…"
 msgstr "Добавить в проект…"
 
+#: src/views/FocusHubView.ts
+msgctxt "views.focusHub.inboxDestination"
+msgid "Add to the inbox without a date"
+msgstr "Добавить во входящие без даты"
+
 #: src/settings/native/properties.ts
 msgctxt "settings.taskProperties.customUserFields.addNew.buttonText"
 msgid "Add user field"
@@ -1447,6 +1452,11 @@ msgstr "Добавлено в mdbase Connect на компьютере. Откр
 msgctxt "contextMenus.task.organization.notices.addedToProject"
 msgid "Added to project: {project}"
 msgstr "Добавлено в проект: {project}"
+
+#: src/views/FocusHubView.ts
+msgctxt "views.focusHub.addedToInbox"
+msgid "Added to the inbox"
+msgstr "Добавлено во входящие"
 
 #: src/settings/native/tasknotesApp.ts
 #: src/settings/TaskNotesSettingTab.ts
@@ -4055,6 +4065,7 @@ msgstr "Удалить"
 
 #: src/components/noteFileMenu.ts
 #: src/modals/TaskEditModal.ts
+#: src/views/FocusHubView.ts
 msgctxt "contextMenus.task.delete"
 msgid "Delete"
 msgstr "Удалить"
@@ -4143,6 +4154,7 @@ msgid "Delete subscription"
 msgstr "Удалить подписку"
 
 #: src/modals/TaskActionPaletteModal.ts
+#: src/views/FocusHubView.ts
 msgctxt "modals.taskEdit.deleteConfirmation.title"
 msgid "Delete task"
 msgstr "Удалить задачу"
@@ -4151,6 +4163,11 @@ msgstr "Удалить задачу"
 msgctxt "notices.audit.deleteTitle"
 msgid "Delete tasks"
 msgstr "Удалить задачи"
+
+#: src/views/FocusHubView.ts
+msgctxt "views.focusHub.confirmDelete"
+msgid "Delete the task “{title}”?"
+msgstr "Удалить задачу «{title}»?"
 
 #: src/components/providerEventDeletion.ts
 msgctxt "contextMenus.ics.deleteEvent.confirmOccurrence"
@@ -8417,6 +8434,12 @@ msgctxt "views.miniCalendar.contextMenu.openDailyNote"
 msgid "Open daily note"
 msgstr "Открыть ежедневную заметку"
 
+#: src/bootstrap/pluginBootstrap.ts
+#: src/commands/taskNotesCommands.ts
+msgctxt "commands.openFocusHub"
+msgid "Open FocusHub"
+msgstr "Открыть FocusHub"
+
 #: src/settings/native/features.ts
 msgctxt "settings.features.taskCreation.openAfterCreate.options.newTab"
 msgid "Open in a new tab"
@@ -11490,6 +11513,7 @@ msgid "Task must have a title"
 msgstr "У задачи должно быть название"
 
 #: src/modals/TaskActionPaletteModal.ts
+#: src/views/FocusHubView.ts
 msgctxt "modals.actionPalette.taskNotFound"
 msgid "Task not found"
 msgstr "Задача не найдена"

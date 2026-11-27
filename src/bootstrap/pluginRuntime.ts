@@ -35,13 +35,6 @@ export async function initializePluginRuntime(plugin: TaskNotesPlugin): Promise<
 
 	registerRibbonIcons(plugin);
 	plugin.commandRegistry.register();
-	plugin.addCommand({
-		id: "open-focushub",
-		name: "打开 FocusHub",
-		callback: () => {
-			void plugin.activateFocusHubView();
-		},
-	});
 	registerCliHandlers(plugin);
 	// Obsidian stores the tab's definitions when it is added, and the Google
 	// Calendar page reads the calendar services, so they must exist first.

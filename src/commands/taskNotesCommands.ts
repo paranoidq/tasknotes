@@ -53,6 +53,13 @@ export function createTaskNotesCommandDefinitions(
 			},
 		},
 		{
+			id: "open-focushub",
+			nameKey: msg({ message: "Open FocusHub", context: "commands.openFocusHub" }),
+			callback: async (ctx) => {
+				await ctx.activateFocusHubView();
+			},
+		},
+		{
 			id: "open-today",
 			nameKey: msg({ message: "Open today", context: "commands.openToday" }),
 			callback: async (ctx) => {

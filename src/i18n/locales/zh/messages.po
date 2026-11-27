@@ -1403,6 +1403,11 @@ msgctxt "contextMenus.task.organization.addToProject"
 msgid "Add to project…"
 msgstr "添加到项目…"
 
+#: src/views/FocusHubView.ts
+msgctxt "views.focusHub.inboxDestination"
+msgid "Add to the inbox without a date"
+msgstr "不加日期，存入收件箱"
+
 #: src/settings/native/properties.ts
 msgctxt "settings.taskProperties.customUserFields.addNew.buttonText"
 msgid "Add user field"
@@ -1444,6 +1449,11 @@ msgstr "已在一台电脑上添加到 mdbase Connect。打开 TaskNotes App 并
 msgctxt "contextMenus.task.organization.notices.addedToProject"
 msgid "Added to project: {project}"
 msgstr "已添加到项目：{project}"
+
+#: src/views/FocusHubView.ts
+msgctxt "views.focusHub.addedToInbox"
+msgid "Added to the inbox"
+msgstr "已存入收件箱"
 
 #: src/settings/native/tasknotesApp.ts
 #: src/settings/TaskNotesSettingTab.ts
@@ -4052,6 +4062,7 @@ msgstr "删除"
 
 #: src/components/noteFileMenu.ts
 #: src/modals/TaskEditModal.ts
+#: src/views/FocusHubView.ts
 msgctxt "contextMenus.task.delete"
 msgid "Delete"
 msgstr "删除"
@@ -4140,6 +4151,7 @@ msgid "Delete subscription"
 msgstr "删除订阅"
 
 #: src/modals/TaskActionPaletteModal.ts
+#: src/views/FocusHubView.ts
 msgctxt "modals.taskEdit.deleteConfirmation.title"
 msgid "Delete task"
 msgstr "删除任务"
@@ -4148,6 +4160,11 @@ msgstr "删除任务"
 msgctxt "notices.audit.deleteTitle"
 msgid "Delete tasks"
 msgstr "删除任务"
+
+#: src/views/FocusHubView.ts
+msgctxt "views.focusHub.confirmDelete"
+msgid "Delete the task “{title}”?"
+msgstr "确定删除任务「{title}」吗？"
 
 #: src/components/providerEventDeletion.ts
 msgctxt "contextMenus.ics.deleteEvent.confirmOccurrence"
@@ -8414,6 +8431,12 @@ msgctxt "views.miniCalendar.contextMenu.openDailyNote"
 msgid "Open daily note"
 msgstr "打开每日笔记"
 
+#: src/bootstrap/pluginBootstrap.ts
+#: src/commands/taskNotesCommands.ts
+msgctxt "commands.openFocusHub"
+msgid "Open FocusHub"
+msgstr "打开 FocusHub"
+
 #: src/settings/native/features.ts
 msgctxt "settings.features.taskCreation.openAfterCreate.options.newTab"
 msgid "Open in a new tab"
@@ -11487,6 +11510,7 @@ msgid "Task must have a title"
 msgstr "任务必须有标题"
 
 #: src/modals/TaskActionPaletteModal.ts
+#: src/views/FocusHubView.ts
 msgctxt "modals.actionPalette.taskNotFound"
 msgid "Task not found"
 msgstr "找不到任务"

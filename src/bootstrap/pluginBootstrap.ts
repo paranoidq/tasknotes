@@ -228,8 +228,8 @@ export function registerRibbonIcons(plugin: TaskNotesPlugin): void {
 		await plugin.activatePomodoroView();
 	});
 
-	plugin.addRibbonIcon("layout-dashboard", "打开 FocusHub", () => {
-		void plugin.activateFocusHubView();
+	addRibbon("layout-dashboard", msg({ message: "Open FocusHub", context: "commands.openFocusHub" }), async () => {
+		await plugin.activateFocusHubView();
 	});
 
 	if (firstInstall) {

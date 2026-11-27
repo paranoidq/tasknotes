@@ -1403,6 +1403,11 @@ msgctxt "contextMenus.task.organization.addToProject"
 msgid "Add to project…"
 msgstr "プロジェクトに追加…"
 
+#: src/views/FocusHubView.ts
+msgctxt "views.focusHub.inboxDestination"
+msgid "Add to the inbox without a date"
+msgstr "日付を設定せずに受信トレイに追加"
+
 #: src/settings/native/properties.ts
 msgctxt "settings.taskProperties.customUserFields.addNew.buttonText"
 msgid "Add user field"
@@ -1444,6 +1449,11 @@ msgstr "コンピューターで mdbase Connect に追加済みです。TaskNote
 msgctxt "contextMenus.task.organization.notices.addedToProject"
 msgid "Added to project: {project}"
 msgstr "プロジェクトに追加されました：{project}"
+
+#: src/views/FocusHubView.ts
+msgctxt "views.focusHub.addedToInbox"
+msgid "Added to the inbox"
+msgstr "受信トレイに追加しました"
 
 #: src/settings/native/tasknotesApp.ts
 #: src/settings/TaskNotesSettingTab.ts
@@ -4052,6 +4062,7 @@ msgstr "削除"
 
 #: src/components/noteFileMenu.ts
 #: src/modals/TaskEditModal.ts
+#: src/views/FocusHubView.ts
 msgctxt "contextMenus.task.delete"
 msgid "Delete"
 msgstr "削除"
@@ -4140,6 +4151,7 @@ msgid "Delete subscription"
 msgstr "購読を削除"
 
 #: src/modals/TaskActionPaletteModal.ts
+#: src/views/FocusHubView.ts
 msgctxt "modals.taskEdit.deleteConfirmation.title"
 msgid "Delete task"
 msgstr "タスクを削除"
@@ -4148,6 +4160,11 @@ msgstr "タスクを削除"
 msgctxt "notices.audit.deleteTitle"
 msgid "Delete tasks"
 msgstr "タスクを削除"
+
+#: src/views/FocusHubView.ts
+msgctxt "views.focusHub.confirmDelete"
+msgid "Delete the task “{title}”?"
+msgstr "タスク「{title}」を削除しますか？"
 
 #: src/components/providerEventDeletion.ts
 msgctxt "contextMenus.ics.deleteEvent.confirmOccurrence"
@@ -8416,6 +8433,12 @@ msgctxt "views.miniCalendar.contextMenu.openDailyNote"
 msgid "Open daily note"
 msgstr "デイリーノートを開く"
 
+#: src/bootstrap/pluginBootstrap.ts
+#: src/commands/taskNotesCommands.ts
+msgctxt "commands.openFocusHub"
+msgid "Open FocusHub"
+msgstr "FocusHub を開く"
+
 #: src/settings/native/features.ts
 msgctxt "settings.features.taskCreation.openAfterCreate.options.newTab"
 msgid "Open in a new tab"
@@ -11489,6 +11512,7 @@ msgid "Task must have a title"
 msgstr "タスクにはタイトルが必要です"
 
 #: src/modals/TaskActionPaletteModal.ts
+#: src/views/FocusHubView.ts
 msgctxt "modals.actionPalette.taskNotFound"
 msgid "Task not found"
 msgstr "タスクが見つかりません"

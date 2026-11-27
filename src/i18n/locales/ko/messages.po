@@ -1403,6 +1403,11 @@ msgctxt "contextMenus.task.organization.addToProject"
 msgid "Add to project…"
 msgstr "프로젝트에 추가..."
 
+#: src/views/FocusHubView.ts
+msgctxt "views.focusHub.inboxDestination"
+msgid "Add to the inbox without a date"
+msgstr "날짜 없이 받은 편지함에 추가"
+
 #: src/settings/native/properties.ts
 msgctxt "settings.taskProperties.customUserFields.addNew.buttonText"
 msgid "Add user field"
@@ -1444,6 +1449,11 @@ msgstr "컴퓨터에서 mdbase Connect에 추가되었습니다. TaskNotes App�
 msgctxt "contextMenus.task.organization.notices.addedToProject"
 msgid "Added to project: {project}"
 msgstr "프로젝트에 추가됨: {project}"
+
+#: src/views/FocusHubView.ts
+msgctxt "views.focusHub.addedToInbox"
+msgid "Added to the inbox"
+msgstr "받은 편지함에 추가했어요"
 
 #: src/settings/native/tasknotesApp.ts
 #: src/settings/TaskNotesSettingTab.ts
@@ -4052,6 +4062,7 @@ msgstr "삭제"
 
 #: src/components/noteFileMenu.ts
 #: src/modals/TaskEditModal.ts
+#: src/views/FocusHubView.ts
 msgctxt "contextMenus.task.delete"
 msgid "Delete"
 msgstr "삭제"
@@ -4140,6 +4151,7 @@ msgid "Delete subscription"
 msgstr "구독 삭제"
 
 #: src/modals/TaskActionPaletteModal.ts
+#: src/views/FocusHubView.ts
 msgctxt "modals.taskEdit.deleteConfirmation.title"
 msgid "Delete task"
 msgstr "작업 삭제"
@@ -4148,6 +4160,11 @@ msgstr "작업 삭제"
 msgctxt "notices.audit.deleteTitle"
 msgid "Delete tasks"
 msgstr "작업 삭제"
+
+#: src/views/FocusHubView.ts
+msgctxt "views.focusHub.confirmDelete"
+msgid "Delete the task “{title}”?"
+msgstr "‘{title}’ 작업을 삭제할까요?"
 
 #: src/components/providerEventDeletion.ts
 msgctxt "contextMenus.ics.deleteEvent.confirmOccurrence"
@@ -8416,6 +8433,12 @@ msgctxt "views.miniCalendar.contextMenu.openDailyNote"
 msgid "Open daily note"
 msgstr "데일리 노트 열기"
 
+#: src/bootstrap/pluginBootstrap.ts
+#: src/commands/taskNotesCommands.ts
+msgctxt "commands.openFocusHub"
+msgid "Open FocusHub"
+msgstr "FocusHub 열기"
+
 #: src/settings/native/features.ts
 msgctxt "settings.features.taskCreation.openAfterCreate.options.newTab"
 msgid "Open in a new tab"
@@ -11489,6 +11512,7 @@ msgid "Task must have a title"
 msgstr "작업에 제목이 있어야 합니다"
 
 #: src/modals/TaskActionPaletteModal.ts
+#: src/views/FocusHubView.ts
 msgctxt "modals.actionPalette.taskNotFound"
 msgid "Task not found"
 msgstr "작업을 찾을 수 없습니다"

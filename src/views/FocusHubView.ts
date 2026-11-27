@@ -741,7 +741,7 @@ export class FocusHubView extends ItemView {
 			attr: { type: "button", title: `设置${label}日期` },
 		});
 		setIcon(edit.createSpan({ cls: "fh-chip-icon" }), "calendar");
-		edit.createSpan({ text: value ? this.formatDateValue(value) : "未设置" });
+		edit.createSpan({ text: value ? this.formatDateValue(value) : "点击选择" });
 		edit.addEventListener("click", () => this.openDatePicker(task, field));
 
 		if (value) {
@@ -827,6 +827,9 @@ export class FocusHubView extends ItemView {
 			currentTime: value ? getTimePart(value) : null,
 			dateRole: field,
 			plugin: this.plugin,
+			hideNaturalLanguageInput: true,
+			quickActionsSelectImmediately: false,
+			timeSelection: "select",
 			onSelect: (date, time) => {
 				if (this.isClosed) return;
 				void this.applyDate(task, field, date, time);

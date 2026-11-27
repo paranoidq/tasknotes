@@ -1081,7 +1081,13 @@
 }
 
 .tasknotes-plugin.focushub-view .fh-date-value.is-empty {
+	border: 1px dashed var(--tn-border-color);
 	color: var(--tn-text-faint);
+}
+
+.tasknotes-plugin.focushub-view .fh-date-value.is-empty:hover {
+	border-color: var(--tn-interactive-accent);
+	color: var(--tn-text-accent);
 }
 
 .tasknotes-plugin.focushub-view .fh-drawer-date-hint {

@@ -17,6 +17,12 @@ export interface DateTimePickerOptions {
 	showTime?: boolean;
 	plugin?: TaskNotesPlugin;
 	naturalLanguageParser?: NaturalLanguageDateParser;
+	/** Hide the free-text parser when the caller wants a click-only picker. */
+	hideNaturalLanguageInput?: boolean;
+	/** Keep the modal open after a quick date choice so a time can be picked. */
+	quickActionsSelectImmediately?: boolean;
+	/** Render an explicit time dropdown instead of the native time field. */
+	timeSelection?: "native" | "select";
 	onSelect: (date: string | null, time: string | null) => void;
 }
 
@@ -89,6 +95,7 @@ export class DateTimePickerModal extends Modal {
 	private naturalLanguageError: HTMLElement | null = null;
 	private dateInput: HTMLInputElement | null = null;
 	private timeInput: HTMLInputElement | null = null;
+	private timeSelectEl: HTMLSelectElement | null = null;
 	private selectButtonEl: HTMLButtonElement | null = null;
 	private detachDateInputBehavior: (() => void) | null = null;
 	private monthCalendarEl: HTMLElement | null = null;
@@ -126,7 +133,9 @@ export class DateTimePickerModal extends Modal {
 
 		const body = contentEl.createDiv({ cls: "date-time-picker-modal__body" });
 		this.renderQuickActions(body);
-		this.renderNaturalLanguageInput(body);
+		if (!this.options.hideNaturalLanguageInput) {
+			this.renderNaturalLanguageInput(body);
+		}
 		this.renderDateInput(body);
 		this.monthCalendarEl = body.createDiv();
 		this.renderCalendar();
@@ -153,6 +162,8 @@ export class DateTimePickerModal extends Modal {
 	onClose(): void {
 		this.detachDateInputBehavior?.();
 		this.detachDateInputBehavior = null;
+		this.timeSelectEl = null;
+		this.timeInput = null;
 		this.contentEl.empty();
 	}
 
@@ -185,13 +196,16 @@ export class DateTimePickerModal extends Modal {
 				attr: { type: "button" },
 			});
 			button.addEventListener("click", () => {
-				this.selectDate(
-					formatCalendarDate(
-						action.date.getFullYear(),
-						action.date.getMonth(),
-						action.date.getDate()
-					)
+				const date = formatCalendarDate(
+					action.date.getFullYear(),
+					action.date.getMonth(),
+					action.date.getDate()
 				);
+				if (this.options.quickActionsSelectImmediately === false) {
+					this.updateSelectedDate(date);
+				} else {
+					this.selectDate(date);
+				}
 			});
 		}
 	}
@@ -320,6 +334,36 @@ export class DateTimePickerModal extends Modal {
 			attr: { for: "tasknotes-date-time-picker-time" },
 		});
 
+		if (this.options.timeSelection === "select") {
+			this.timeSelectEl = field.createEl("select", {
+				cls: "date-time-picker-modal__time-input date-time-picker-modal__time-select",
+				attr: {
+					id: "tasknotes-date-time-picker-time",
+					"aria-label": this.translate(
+						msg({ message: "Time (optional)", context: "contextMenus.date.modal.timeLabel" })
+					),
+				},
+			});
+			const currentTime = this.options.currentTime?.slice(0, 5) ?? "";
+			this.timeSelectEl.createEl("option", { text: "无时间", attr: { value: "" } });
+			const times: string[] = [];
+			for (let minutes = 0; minutes < 24 * 60; minutes += 30) {
+				times.push(`${pad(Math.floor(minutes / 60))}:${pad(minutes % 60)}`);
+			}
+			if (currentTime && !times.includes(currentTime)) {
+				times.push(currentTime);
+				times.sort();
+			}
+			for (const value of times) {
+				this.timeSelectEl.createEl("option", {
+					text: value,
+					attr: { value },
+				});
+			}
+			this.timeSelectEl.value = currentTime || "";
+			return;
+		}
+
 		this.timeInput = field.createEl("input", {
 			cls: "date-time-picker-modal__time-input",
 			attr: {
@@ -440,10 +484,10 @@ export class DateTimePickerModal extends Modal {
 
 	private confirmSelectedDate(): void {
 		if (!this.selectedDate) return;
-		this.options.onSelect(
-			this.selectedDate,
-			this.shouldShowTime() ? this.timeInput?.value || null : null
-		);
+		const time = this.timeSelectEl
+			? this.timeSelectEl.value || null
+			: this.timeInput?.value || null;
+		this.options.onSelect(this.selectedDate, this.shouldShowTime() ? time : null);
 		this.close();
 	}
 
